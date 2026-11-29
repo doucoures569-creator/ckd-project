@@ -1,9 +1,9 @@
 import pandas as pd
 import joblib
 
-model = joblib.load(r'C:\Users\PC\kidney_disease_model.pkl')
+model = joblib.load(r'kidney_disease_model.pkl')
 
-df = pd.read_csv(r'C:\Users\PC\cleaned_kidney_disease.csv')
+df = pd.read_csv(r'cleaned_kidney_disease.csv')
 feature_columns = df.drop('classification', axis=1).columns
 
 patient_ckd = pd.DataFrame([[0.0] * len(feature_columns)], columns=feature_columns)

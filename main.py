@@ -2,7 +2,7 @@ import pandas as pd
 import numpy as np
 from sklearn.preprocessing import StandardScaler
 
-df = pd.read_csv(r'C:\Users\PC\kidney_disease.csv')
+df = pd.read_csv(r'kidney_disease.csv')
 
 if 'id' in df.columns:
     df = df.drop('id', axis=1)
@@ -51,5 +51,5 @@ for col in df.columns:
 scaler = StandardScaler()
 df[numeric_cols] = scaler.fit_transform(df[numeric_cols])
 
-df.to_csv(r'C:\Users\PC\cleaned_kidney_disease.csv', index=False)
+df.to_csv(r'cleaned_kidney_disease.csv', index=False)
 print("Preprocessing completed successfully! File saved.")

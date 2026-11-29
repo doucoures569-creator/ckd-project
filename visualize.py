@@ -4,8 +4,8 @@ import matplotlib.pyplot as plt
 from sklearn.model_selection import train_test_split
 from sklearn.metrics import ConfusionMatrixDisplay
 
-df = pd.read_csv(r'C:\Users\PC\cleaned_kidney_disease.csv')
-model = joblib.load(r'C:\Users\PC\kidney_disease_model.pkl')
+df = pd.read_csv(r'cleaned_kidney_disease.csv')
+model = joblib.load(r'kidney_disease_model.pkl')
 
 X = df.drop('classification', axis=1)
 y = df['classification']
@@ -33,6 +33,6 @@ axes[1].set_title('Top 10 Most Important Features')
 axes[1].set_xlabel('Importance Score')
 
 plt.tight_layout()
-plt.savefig(r'C:\Users\PC\model_evaluation_charts.png', dpi=300)
+plt.savefig(r'model_evaluation_charts.png', dpi=300)
 print("Charts saved successfully to C:\\Users\\PC\\model_evaluation_charts.png")
 plt.show()

@@ -6,7 +6,7 @@ from sklearn.ensemble import RandomForestClassifier
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, classification_report, confusion_matrix
 
-df = pd.read_csv(r'C:\Users\PC\cleaned_kidney_disease.csv')
+df = pd.read_csv(r'cleaned_kidney_disease.csv')
 
 X = df.drop('classification', axis=1)
 y = df['classification']
@@ -40,5 +40,5 @@ feature_importance_df = feature_importance_df.sort_values(by='Importance', ascen
 print("\n--- TOP 10 FEATURE IMPORTANCE ---")
 print(feature_importance_df.head(10))
 
-joblib.dump(rf_model, r'C:\Users\PC\kidney_disease_model.pkl')
+joblib.dump(rf_model, r'kidney_disease_model.pkl')
 print("\nModel saved successfully to C:\\Users\\PC\\kidney_disease_model.pkl")
